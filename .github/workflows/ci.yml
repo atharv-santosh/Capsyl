@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    
+    - name: Cache Swift Package Manager
+      uses: actions/cache@v3
+      with:
+        path: .build
+        key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
+        restore-keys: |
+          ${{ runner.os }}-spm-
+    
+    - name: Run Unit Tests
+      run: |
+        xcodebuild test \
+          -project Capsyl.xcodeproj \
+          -scheme Capsyl \
+          -destination 'platform=iOS Simulator,name=iPhone 14,OS=latest' \
+          -quiet
+    
+    - name: Build Archive
+      run: |
+        xcodebuild archive \
+          -project Capsyl.xcodeproj \
+          -scheme Capsyl \
+          -archivePath ./build/Capsyl.xcarchive \
+          -destination 'generic/platform=iOS' \
+          -quiet
+    
+    - name: Upload Build Artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: Capsyl-Archive
+        path: ./build/Capsyl.xcarchive

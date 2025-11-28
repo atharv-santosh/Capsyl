@@ -1,0 +1,101 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    # Increment build number
+    increment_build_number(xcodeproj: "Capsyl.xcodeproj")
+    
+    # Build the app
+    build_app(
+      scheme: "Capsyl",
+      export_method: "app-store",
+      export_options: {
+        method: "app-store",
+        uploadBitcode: false,
+        uploadSymbols: true,
+        compileBitcode: false
+      }
+    )
+    
+    # Upload to TestFlight
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true,
+      skip_submission: true
+    )
+    
+    # Notify about successful upload
+    slack(
+      message: "Successfully uploaded Capsyl to TestFlight! 🚀",
+      channel: "#releases",
+      success: true
+    )
+  end
+  
+  desc "Run tests"
+  lane :test do
+    run_tests(
+      scheme: "Capsyl",
+      device: "iPhone 14",
+      clean: true
+    )
+  end
+  
+  desc "Build for App Store"
+  lane :release do
+    # Increment version number
+    increment_version_number(xcodeproj: "Capsyl.xcodeproj")
+    
+    # Build the app
+    build_app(
+      scheme: "Capsyl",
+      export_method: "app-store",
+      export_options: {
+        method: "app-store",
+        uploadBitcode: false,
+        uploadSymbols: true,
+        compileBitcode: false
+      }
+    )
+    
+    # Upload to App Store Connect
+    upload_to_app_store(
+      skip_metadata: false,
+      skip_screenshots: false,
+      force: true
+    )
+  end
+  
+  desc "Setup code signing"
+  lane :setup_signing do
+    match(
+      type: "appstore",
+      readonly: true
+    )
+  end
+  
+  desc "Generate screenshots"
+  lane :screenshots do
+    capture_screenshots(
+      scheme: "Capsyl",
+      devices: ["iPhone 14 Pro", "iPhone 14 Pro Max"],
+      languages: ["en-US"],
+      output_directory: "./screenshots"
+    )
+  end
+end

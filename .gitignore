@@ -1,0 +1,72 @@
+# Xcode
+.DS_Store
+*/build/*
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.moved-aside
+DerivedData/
+*.hmap
+*.xccheckout
+*.xcworkspace
+!default.xcworkspace
+
+# API Keys and Configuration
+Config.plist
+.env
+*.env
+secrets.plist
+credentials.plist
+
+# CocoaPods
+Pods/
+*.xcworkspace
+
+# Carthage
+Carthage/Build/
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Code Injection
+iOSInjectionProject/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Logs
+*.log
+
+# Archives
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# App Store Connect
+*.itmsp
+
+# Provisioning Profiles
+*.mobileprovision
+*.provisionprofile
+
+# Certificates
+*.p12
+*.cer
+*.certSigningRequest
+
+# Simulator
+simulator.log
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved

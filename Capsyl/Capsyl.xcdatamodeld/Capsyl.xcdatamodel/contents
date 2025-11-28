@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
+    <entity name="Medication" representedClassName="Medication" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <attribute name="brand" optional="YES" attributeType="String"/>
+        <attribute name="barcode" optional="YES" attributeType="String"/>
+        <attribute name="ndc" optional="YES" attributeType="String"/>
+        <attribute name="lotNumber" optional="YES" attributeType="String"/>
+        <attribute name="expiryDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="quantity" optional="NO" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="photoData" optional="YES" attributeType="Binary"/>
+        <attribute name="personID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="addedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="reminderDaysBefore" optional="NO" attributeType="Integer 16" defaultValueString="7" usesScalarValueType="YES"/>
+        <attribute name="isDisposed" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isUsed" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="consequences" optional="YES" attributeType="String"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="medications" inverseEntity="Person"/>
+    </entity>
+    <entity name="Person" representedClassName="Person" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <attribute name="relation" optional="YES" attributeType="String"/>
+        <attribute name="dateOfBirth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isActive" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="profileColor" optional="YES" attributeType="String"/>
+        <attribute name="profileIcon" optional="YES" attributeType="String"/>
+        <attribute name="accentColor" optional="YES" attributeType="String"/>
+        <relationship name="medications" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Medication" inverseName="person" inverseEntity="Medication"/>
+    </entity>
+    <entity name="DisposalSite" representedClassName="DisposalSite" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <attribute name="address" optional="NO" attributeType="String"/>
+        <attribute name="lat" optional="NO" attributeType="Double" usesScalarValueType="YES"/>
+        <attribute name="lon" optional="NO" attributeType="Double" usesScalarValueType="YES"/>
+        <attribute name="source" optional="NO" attributeType="String"/>
+        <attribute name="lastFetched" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="AuditLog" representedClassName="AuditLog" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="action" optional="NO" attributeType="String"/>
+        <attribute name="details" optional="YES" attributeType="String"/>
+        <attribute name="timestamp" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <elements>
+        <element name="Medication" positionX="-63" positionY="-18" width="128" height="194"/>
+        <element name="Person" positionX="-63" positionY="144" width="128" height="89"/>
+        <element name="DisposalSite" positionX="144" positionY="-18" width="128" height="134"/>
+        <element name="AuditLog" positionX="144" positionY="144" width="128" height="89"/>
+    </elements>
+</model>
